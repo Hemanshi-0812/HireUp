@@ -9,10 +9,17 @@ const {
     getDashboardAnalytics,
     getReports
 } = require('../controllers/adminController');
-const { protect, authorize } = require('../middlewares/authMiddleware');
+const { verifyAdmin } = require('../middlewares/verifyAdmin');
+const { 
+    getAllCompanies, 
+    getCompanyById, 
+    approveCompany, 
+    rejectCompany, 
+    suspendCompany, 
+    deleteCompany: deleteAdminCompany 
+} = require('../controllers/adminCompanyController');
 
-router.use(protect);
-router.use(authorize('Admin'));
+router.use(verifyAdmin);
 
 router.route('/users')
     .get(getUsers);
@@ -27,7 +34,20 @@ router.route('/jobs/:id')
     .delete(deleteJob);
 
 router.route('/companies')
-    .get(getCompanies);
+    .get(getAllCompanies);
+
+router.route('/companies/:id')
+    .get(getCompanyById)
+    .delete(deleteAdminCompany);
+
+router.route('/companies/:id/approve')
+    .patch(approveCompany);
+
+router.route('/companies/:id/reject')
+    .patch(rejectCompany);
+
+router.route('/companies/:id/suspend')
+    .patch(suspendCompany);
 
 router.route('/analytics')
     .get(getDashboardAnalytics);

@@ -9,3 +9,5 @@ requests
 PyPDF2
 pydantic
 google-generativeai
+pymupdf
+python-docx

@@ -3,40 +3,27 @@ const Job = require('../models/Job');
 const Application = require('../models/Application');
 const User = require('../models/User');
 
-// @desc    Create or update company profile
-// @route   POST /api/recruiters/company
-// @access  Private (Recruiter)
 const updateCompanyProfile = async (req, res) => {
     try {
-        const { name, description, website, location, logo } = req.body;
-        
-        let company = await Company.findOne({ recruiters: req.user.id });
-
-        if (company) {
-            // Update
-            company.name = name || company.name;
-            company.description = description || company.description;
-            company.website = website || company.website;
-            company.location = location || company.location;
-            company.logo = logo || company.logo;
-            await company.save();
-        } else {
-            // Create
-            company = await Company.create({
-                name,
-                description,
-                website,
-                location,
-                logo,
-                recruiters: [req.user.id]
-            });
-            // Update user's company ref
-            const user = await User.findById(req.user.id);
-            user.company = company._id;
-            await user.save();
+        if (req.method === 'GET') {
+            return res.json(req.user); // req.user is the Company
         }
 
-        res.status(201).json(company);
+        const { name, description, website, location, logo, industry, companySize } = req.body;
+        
+        const company = req.user;
+
+        company.name = name || company.name;
+        company.description = description || company.description;
+        company.website = website || company.website;
+        company.location = location || company.location;
+        company.logo = logo || company.logo;
+        if (industry) company.industry = industry;
+        if (companySize) company.companySize = companySize;
+        
+        await company.save();
+
+        res.status(200).json(company);
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: 'Server error' });
@@ -48,22 +35,26 @@ const updateCompanyProfile = async (req, res) => {
 // @access  Private (Recruiter)
 const createJob = async (req, res) => {
     try {
-        const company = await Company.findOne({ recruiters: req.user.id });
-        if (!company) {
-            return res.status(400).json({ message: 'Please create a company profile first' });
+        const company = req.user;
+        
+        if (!company || company.registrationStatus !== 'approved' || !company.isActive) {
+            return res.status(403).json({ message: 'Your company account is not yet approved by admin.' });
         }
 
-        const { title, description, requirements, location, salaryRange, type } = req.body;
+        const { title, description, requirements, skillsRequired, location, salaryRange, jobType, experienceLevel, department } = req.body;
 
         const job = await Job.create({
             title,
             description,
             requirements,
-            company: company._id,
-            recruiter: req.user.id,
+            skillsRequired,
+            postedBy: company._id,
             location,
             salaryRange,
-            type
+            jobType,
+            experienceLevel,
+            department,
+            status: 'open'
         });
 
         res.status(201).json(job);
@@ -78,7 +69,7 @@ const createJob = async (req, res) => {
 // @access  Private (Recruiter)
 const getRecruiterJobs = async (req, res) => {
     try {
-        const jobs = await Job.find({ recruiter: req.user.id }).populate('applicants');
+        const jobs = await Job.find({ postedBy: req.user._id }).sort({ createdAt: -1 });
         res.json(jobs);
     } catch (error) {
         console.error(error);
@@ -97,7 +88,7 @@ const updateJob = async (req, res) => {
             return res.status(404).json({ message: 'Job not found' });
         }
 
-        if (job.recruiter.toString() !== req.user.id.toString()) {
+        if (job.postedBy.toString() !== req.user.id.toString()) {
             return res.status(401).json({ message: 'Not authorized to update this job' });
         }
 
@@ -120,7 +111,7 @@ const deleteJob = async (req, res) => {
             return res.status(404).json({ message: 'Job not found' });
         }
 
-        if (job.recruiter.toString() !== req.user.id.toString()) {
+        if (job.postedBy.toString() !== req.user.id.toString()) {
             return res.status(401).json({ message: 'Not authorized to delete this job' });
         }
 
@@ -138,12 +129,12 @@ const deleteJob = async (req, res) => {
 const getApplicants = async (req, res) => {
     try {
         const job = await Job.findById(req.params.id);
-        if (!job || job.recruiter.toString() !== req.user.id.toString()) {
+        if (!job || job.postedBy.toString() !== req.user.id.toString()) {
             return res.status(401).json({ message: 'Not authorized' });
         }
 
         const applications = await Application.find({ job: req.params.id })
-            .populate('candidate', 'name email education experience skills')
+            .populate('candidate', 'name email education experience skills avatar location')
             .populate('resume', 'fileName fileUrl');
 
         res.json(applications);
@@ -165,7 +156,7 @@ const updateApplicationStatus = async (req, res) => {
             return res.status(404).json({ message: 'Application not found' });
         }
 
-        if (application.job.recruiter.toString() !== req.user.id.toString()) {
+        if (application.job.postedBy.toString() !== req.user.id.toString()) {
             return res.status(401).json({ message: 'Not authorized' });
         }
 
@@ -180,6 +171,73 @@ const updateApplicationStatus = async (req, res) => {
     }
 };
 
+// @desc    Get dashboard stats
+// @route   GET /api/recruiters/dashboard/stats
+// @access  Private (Recruiter)
+const getDashboardStats = async (req, res) => {
+    try {
+        const company = req.user;
+        const jobs = await Job.find({ postedBy: company._id });
+        const jobIds = jobs.map(j => j._id);
+        
+        const applications = await Application.find({ job: { $in: jobIds } })
+            .populate('candidate', 'name avatar')
+            .populate('job', 'title')
+            .sort({ createdAt: -1 });
+
+        const activeJobs = jobs.filter(j => j.status === 'open').length;
+        const closedJobs = jobs.filter(j => j.status === 'closed').length;
+
+        // Calculate profile completeness
+        let completeness = 0;
+        if (company.name) completeness += 20;
+        if (company.description) completeness += 20;
+        if (company.location) completeness += 20;
+        if (company.website) completeness += 20;
+        if (company.logo) completeness += 20;
+
+        const oneWeekAgo = new Date();
+        oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+        const recentApplications = applications.filter(a => new Date(a.createdAt) > oneWeekAgo);
+
+        // Best performing job
+        let topJob = null;
+        if (jobs.length > 0) {
+            topJob = jobs.reduce((prev, current) => {
+                const prevCount = applications.filter(a => a.job._id.toString() === prev._id.toString()).length;
+                const currCount = applications.filter(a => a.job._id.toString() === current._id.toString()).length;
+                return (currCount > prevCount) ? current : prev;
+            });
+        }
+        
+        const topJobCount = topJob ? applications.filter(a => a.job._id.toString() === topJob._id.toString()).length : 0;
+
+        res.json({
+            activeJobs,
+            closedJobs,
+            totalApplicationsReceived: applications.length,
+            profileCompleteness: completeness,
+            applicationsThisWeek: recentApplications.length,
+            recentApplicants: applications.slice(0, 5).map(a => ({
+                id: a._id,
+                candidateName: a.candidate?.name || 'Unknown',
+                candidateAvatar: a.candidate?.avatar || null,
+                jobTitle: a.job?.title || 'Unknown',
+                status: a.status,
+                appliedAt: a.createdAt
+            })),
+            topPerformingJob: topJob ? {
+                title: topJob.title,
+                applicationsCount: topJobCount
+            } : null
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Server error' });
+    }
+};
+
 module.exports = {
     updateCompanyProfile,
     createJob,
@@ -187,5 +245,6 @@ module.exports = {
     updateJob,
     deleteJob,
     getApplicants,
-    updateApplicationStatus
+    updateApplicationStatus,
+    getDashboardStats
 };

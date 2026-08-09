@@ -15,6 +15,10 @@ const resumeRoutes = require('./src/routes/resumeRoutes');
 const aiRoutes = require('./src/routes/aiRoutes');
 const advancedAiRoutes = require('./src/routes/advancedAiRoutes');
 const notificationRoutes = require('./src/routes/notificationRoutes');
+const placementCalendarRoutes = require('./src/routes/placementCalendarRoutes');
+const interviewRoutes = require('./src/routes/interviewRoutes');
+const settingsRoutes = require('./src/routes/settingsRoutes');
+const dashboardRoutes = require('./src/routes/dashboardRoutes');
 
 // Load environment variables
 dotenv.config();
@@ -48,6 +52,13 @@ app.use('/api/resumes', resumeRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/advanced-ai', advancedAiRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/settings', settingsRoutes);
+app.use('/api/placement-calendar', placementCalendarRoutes);
+app.use('/api/interview', interviewRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+
+// Start cron jobs
+require('./src/cron/linkHealthCheck').startCron();
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

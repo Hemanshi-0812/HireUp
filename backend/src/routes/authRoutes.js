@@ -3,7 +3,9 @@ const router = express.Router();
 const {
     registerUser,
     loginUser,
+    refreshToken,
     logoutUser,
+    verifyEmail,
     forgotPassword,
     resetPassword,
     googleLogin
@@ -11,9 +13,11 @@ const {
 
 router.post('/register', registerUser);
 router.post('/login', loginUser);
+router.post('/refresh', refreshToken);
 router.post('/logout', logoutUser);
+router.post('/verify-email', verifyEmail);
 router.post('/forgot-password', forgotPassword);
-router.post('/reset-password/:token', resetPassword);
+router.put('/reset-password/:token', resetPassword);
 router.post('/google', googleLogin);
 
 module.exports = router;

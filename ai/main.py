@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routes import analyze, advanced
+from routes import analyze, advanced, parse, skills
 
 app = FastAPI(title="HireUp AI Service")
 
@@ -14,6 +14,8 @@ app.add_middleware(
 
 app.include_router(analyze.router, prefix="/api")
 app.include_router(advanced.router, prefix="/api/advanced")
+app.include_router(parse.router, prefix="/api")
+app.include_router(skills.router, prefix="/api/advanced")
 
 @app.get("/")
 def read_root():

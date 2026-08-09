@@ -29,31 +29,65 @@ def extract_text_from_pdf_url(url: str) -> str:
         print(f"Error extracting text from PDF: {e}")
         return ""
 
+def extract_social_links(text: str):
+    """Extract LinkedIn, GitHub, and Portfolio URLs."""
+    linkedin = re.search(r'(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[a-zA-Z0-9_-]+', text)
+    github = re.search(r'(?:https?:\/\/)?(?:www\.)?github\.com\/[a-zA-Z0-9_-]+', text)
+    
+    # Very generic regex for portfolios (just catching random urls that aren't github/linkedin)
+    urls = re.findall(r'https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)', text)
+    portfolio = None
+    for url in urls:
+        if 'linkedin.com' not in url and 'github.com' not in url:
+            portfolio = url
+            break
+
+    return {
+        "linkedin": linkedin.group(0) if linkedin else "",
+        "github": github.group(0) if github else "",
+        "portfolio": portfolio if portfolio else ""
+    }
+
+def categorize_skills(text_lower: str):
+    """Categorize skills into detailed buckets."""
+    categories = {
+        "programming_languages": ['python', 'java', 'javascript', 'typescript', 'c++', 'c#', 'ruby', 'go', 'rust', 'php'],
+        "frameworks": ['react', 'angular', 'vue', 'django', 'flask', 'spring', 'express', 'next.js', 'fastapi'],
+        "databases": ['sql', 'mysql', 'postgresql', 'mongodb', 'redis', 'cassandra', 'dynamodb', 'elasticsearch'],
+        "cloud": ['aws', 'azure', 'gcp', 'google cloud', 'heroku', 'vercel', 'netlify'],
+        "devops": ['docker', 'kubernetes', 'jenkins', 'github actions', 'terraform', 'ansible', 'ci/cd'],
+        "ai": ['machine learning', 'deep learning', 'nlp', 'pytorch', 'tensorflow', 'scikit-learn', 'openai', 'llms']
+    }
+    
+    found_skills = {k: [] for k in categories.keys()}
+    all_skills = []
+    
+    for cat, skills in categories.items():
+        for skill in skills:
+            # Word boundary regex to avoid partial matches
+            if re.search(rf'\b{re.escape(skill)}\b', text_lower):
+                found_skills[cat].append(skill)
+                all_skills.append(skill)
+                
+    return found_skills, all_skills
+
 def parse_resume(text: str):
     """
-    Parse resume text to extract skills, experience, education, projects, certifications.
-    This is a basic rule-based and NER-based extraction.
+    Parse resume text to extract detailed categorized skills, experience, education, projects, certifications, and links.
     """
     doc = nlp(text)
-    
-    # Basic skill extraction using a predefined list or matching nouns (simplified for this example)
-    common_skills = ['python', 'java', 'javascript', 'react', 'node.js', 'sql', 'mongodb', 
-                     'machine learning', 'data analysis', 'aws', 'docker', 'kubernetes', 'fastapi', 'express']
-    
-    extracted_skills = []
     text_lower = text.lower()
-    for skill in common_skills:
-        if skill in text_lower:
-            extracted_skills.append(skill)
+    
+    # 1. Categorize Skills
+    categorized_skills, all_skills = categorize_skills(text_lower)
             
-    # Extract entities
+    # 2. Extract entities (Education & Experience)
     education_keywords = ['university', 'college', 'bachelor', 'master', 'phd', 'degree', 'b.s.', 'm.s.']
     extracted_education = []
-    extracted_experience = [] # Usually organizations or dates
+    extracted_experience = [] 
     
     for ent in doc.ents:
         if ent.label_ == 'ORG':
-            # Check if it looks like an education institution
             if any(kw in ent.text.lower() for kw in education_keywords):
                 if ent.text not in extracted_education:
                     extracted_education.append(ent.text)
@@ -61,23 +95,29 @@ def parse_resume(text: str):
                 if ent.text not in extracted_experience:
                     extracted_experience.append(ent.text)
     
-    # Simple regex for certifications or projects (mock logic)
+    # 3. Certifications
     certifications = re.findall(r'(?i)(?:certification|certificate)s?:?\s*([A-Za-z\s]+)', text)
     extracted_certifications = [c.strip() for c in certifications if len(c.strip()) > 3][:3]
     
-    # Calculate a rough confidence score based on how much data we extracted
+    # 4. Social Links
+    social_links = extract_social_links(text)
+    
+    # Calculate confidence score
     score_components = [
-        len(extracted_skills) > 0,
+        len(all_skills) > 0,
         len(extracted_education) > 0,
-        len(extracted_experience) > 0
+        len(extracted_experience) > 0,
+        social_links['linkedin'] != ""
     ]
     confidence_score = (sum(score_components) / len(score_components)) * 100
     
     return {
-        "skills": extracted_skills,
+        "skills": all_skills,
+        "detailed_skills": categorized_skills,
         "education": extracted_education,
         "experience": extracted_experience,
-        "projects": [], # Advanced parsing required
+        "projects": [], 
         "certifications": extracted_certifications,
+        "social_links": social_links,
         "confidence_score": confidence_score
     }
