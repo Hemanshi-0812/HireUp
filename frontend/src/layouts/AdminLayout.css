@@ -1,0 +1,36 @@
+/* Container occupies full screen height without overall page scroll */
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Sidebar stays fixed on the left and scrolls independently if menu items overflow */
+.admin-sidebar {
+  width: 260px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  left: 0;
+  flex-shrink: 0;
+  overflow-y: auto;
+  background-color: #1e293b; /* adjustments based on theme */
+  z-index: 100;
+}
+
+/* Main wrapper takes the remaining horizontal space */
+.admin-main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Content panel handles its own vertical scrolling */
+.admin-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
