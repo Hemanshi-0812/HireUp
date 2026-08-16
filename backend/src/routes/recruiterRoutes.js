@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+<<<<<<< HEAD
 const {
     updateCompanyProfile,
     getCompanyProfile,
@@ -19,16 +20,31 @@ const {
     getRecruiterInterviews,
     updateInterview,
 } = require('../controllers/interviewController');
+=======
+const { 
+    updateCompanyProfile, 
+    createJob, 
+    getRecruiterJobs, 
+    updateJob, 
+    deleteJob, 
+    getApplicants, 
+    updateApplicationStatus 
+} = require('../controllers/recruiterController');
+>>>>>>> origin/vedi
 const { protect, authorize } = require('../middlewares/authMiddleware');
 
 router.use(protect);
 router.use(authorize('Recruiter'));
 
+<<<<<<< HEAD
 router.route('/dashboard')
     .get(getDashboardStats);
 
 router.route('/company')
     .get(getCompanyProfile)
+=======
+router.route('/company')
+>>>>>>> origin/vedi
     .post(updateCompanyProfile)
     .put(updateCompanyProfile);
 
@@ -43,6 +59,7 @@ router.route('/jobs/:id')
 router.route('/jobs/:id/applicants')
     .get(getApplicants);
 
+<<<<<<< HEAD
 router.route('/jobs/:id/recommendations')
     .get(getCandidateRecommendations);
 
@@ -63,3 +80,9 @@ router.route('/interviews/:id')
     .put(updateInterview);
 
 module.exports = router;
+=======
+router.route('/applications/:id')
+    .put(updateApplicationStatus);
+
+module.exports = router;
+>>>>>>> origin/vedi

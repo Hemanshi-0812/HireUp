@@ -157,6 +157,7 @@ const getReports = async (req, res) => {
     }
 };
 
+<<<<<<< HEAD
 // @desc    Get pending recruiter approval requests
 // @route   GET /api/admins/pending-recruiters
 // @access  Private (Admin)
@@ -216,6 +217,8 @@ const rejectRecruiter = async (req, res) => {
     }
 };
 
+=======
+>>>>>>> origin/vedi
 module.exports = {
     getUsers,
     deleteUser,
@@ -223,8 +226,12 @@ module.exports = {
     deleteJob,
     getCompanies,
     getDashboardAnalytics,
+<<<<<<< HEAD
     getReports,
     getPendingRecruiters,
     approveRecruiter,
     rejectRecruiter
+=======
+    getReports
+>>>>>>> origin/vedi
 };

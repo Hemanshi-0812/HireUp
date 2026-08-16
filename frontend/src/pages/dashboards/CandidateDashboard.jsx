@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, { useEffect, useState } from 'react';
 import { CalendarClock, MapPin, Video, Clock3 } from 'lucide-react';
 import { getCandidateInterviews } from '../../services/recruiterApi';
@@ -34,6 +35,11 @@ const CandidateDashboard = () => {
 
     const isOnlineMode = (mode) => mode === 'Video' || mode === 'Online';
 
+=======
+import React from 'react';
+
+const CandidateDashboard = () => {
+>>>>>>> origin/vedi
     return (
         <div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Candidate Dashboard</h1>
@@ -48,6 +54,7 @@ const CandidateDashboard = () => {
                 </div>
                 <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700">
                     <h3 className="text-lg font-semibold text-slate-700 dark:text-slate-300">Interviews</h3>
+<<<<<<< HEAD
                     <p className="mt-2 text-3xl font-bold text-primary-600">{interviews.length}</p>
                 </div>
             </div>
@@ -134,6 +141,12 @@ const CandidateDashboard = () => {
                 )}
             </div>
 
+=======
+                    <p className="mt-2 text-3xl font-bold text-primary-600">2</p>
+                </div>
+            </div>
+            
+>>>>>>> origin/vedi
             <div className="mt-8 bg-white dark:bg-slate-800 p-6 rounded-lg shadow-sm border border-slate-200 dark:border-slate-700">
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">Recommended Jobs</h3>
                 <p className="text-slate-600 dark:text-slate-400">AI job matching features will be implemented here.</p>

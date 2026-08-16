@@ -30,8 +30,11 @@
     "multer-storage-cloudinary": "^4.0.0",
     "node-cache": "^5.1.2",
     "nodemailer": "^9.0.3"
+<<<<<<< HEAD
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
+=======
+>>>>>>> origin/vedi
   }
 }

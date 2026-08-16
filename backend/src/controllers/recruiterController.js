@@ -1,8 +1,12 @@
+<<<<<<< HEAD
 const axios = require('axios');
+=======
+>>>>>>> origin/vedi
 const Company = require('../models/Company');
 const Job = require('../models/Job');
 const Application = require('../models/Application');
 const User = require('../models/User');
+<<<<<<< HEAD
 const Interview = require('../models/Interview');
 const AIReport = require('../models/AIReport');
 const Resume = require('../models/Resume');
@@ -213,6 +217,8 @@ const ensureRecruiterData = async (recruiterId) => {
         console.error(err.stack);
     }
 };
+=======
+>>>>>>> origin/vedi
 
 // @desc    Create or update company profile
 // @route   POST /api/recruiters/company
@@ -220,10 +226,18 @@ const ensureRecruiterData = async (recruiterId) => {
 const updateCompanyProfile = async (req, res) => {
     try {
         const { name, description, website, location, logo } = req.body;
+<<<<<<< HEAD
 
         let company = await Company.findOne({ recruiters: req.user.id });
 
         if (company) {
+=======
+        
+        let company = await Company.findOne({ recruiters: req.user.id });
+
+        if (company) {
+            // Update
+>>>>>>> origin/vedi
             company.name = name || company.name;
             company.description = description || company.description;
             company.website = website || company.website;
@@ -231,6 +245,10 @@ const updateCompanyProfile = async (req, res) => {
             company.logo = logo || company.logo;
             await company.save();
         } else {
+<<<<<<< HEAD
+=======
+            // Create
+>>>>>>> origin/vedi
             company = await Company.create({
                 name,
                 description,
@@ -239,6 +257,10 @@ const updateCompanyProfile = async (req, res) => {
                 logo,
                 recruiters: [req.user.id]
             });
+<<<<<<< HEAD
+=======
+            // Update user's company ref
+>>>>>>> origin/vedi
             const user = await User.findById(req.user.id);
             user.company = company._id;
             await user.save();
@@ -251,6 +273,7 @@ const updateCompanyProfile = async (req, res) => {
     }
 };
 
+<<<<<<< HEAD
 // @desc    Get the recruiter's company profile
 // @route   GET /api/recruiters/company
 // @access  Private (Recruiter)
@@ -268,6 +291,8 @@ const getCompanyProfile = async (req, res) => {
     }
 };
 
+=======
+>>>>>>> origin/vedi
 // @desc    Create a job
 // @route   POST /api/recruiters/jobs
 // @access  Private (Recruiter)
@@ -303,7 +328,10 @@ const createJob = async (req, res) => {
 // @access  Private (Recruiter)
 const getRecruiterJobs = async (req, res) => {
     try {
+<<<<<<< HEAD
         await ensureRecruiterData(req.user.id);
+=======
+>>>>>>> origin/vedi
         const jobs = await Job.find({ recruiter: req.user.id }).populate('applicants');
         res.json(jobs);
     } catch (error) {
@@ -318,7 +346,11 @@ const getRecruiterJobs = async (req, res) => {
 const updateJob = async (req, res) => {
     try {
         const job = await Job.findById(req.params.id);
+<<<<<<< HEAD
 
+=======
+        
+>>>>>>> origin/vedi
         if (!job) {
             return res.status(404).json({ message: 'Job not found' });
         }
@@ -341,7 +373,11 @@ const updateJob = async (req, res) => {
 const deleteJob = async (req, res) => {
     try {
         const job = await Job.findById(req.params.id);
+<<<<<<< HEAD
 
+=======
+        
+>>>>>>> origin/vedi
         if (!job) {
             return res.status(404).json({ message: 'Job not found' });
         }
@@ -379,7 +415,11 @@ const getApplicants = async (req, res) => {
     }
 };
 
+<<<<<<< HEAD
 // @desc    Update application status (generic ATS workflow transition)
+=======
+// @desc    Update application status (e.g., schedule interview)
+>>>>>>> origin/vedi
 // @route   PUT /api/recruiters/applications/:id
 // @access  Private (Recruiter)
 const updateApplicationStatus = async (req, res) => {
@@ -399,6 +439,7 @@ const updateApplicationStatus = async (req, res) => {
         application.notes = notes || application.notes;
 
         const updatedApplication = await application.save();
+<<<<<<< HEAD
 
         if (status) {
             await notify({
@@ -409,6 +450,8 @@ const updateApplicationStatus = async (req, res) => {
             });
         }
 
+=======
+>>>>>>> origin/vedi
         res.json(updatedApplication);
     } catch (error) {
         console.error(error);
@@ -416,6 +459,7 @@ const updateApplicationStatus = async (req, res) => {
     }
 };
 
+<<<<<<< HEAD
 // @desc    Shortlist a candidate's application
 // @route   PUT /api/recruiters/applications/:id/shortlist
 // @access  Private (Recruiter)
@@ -565,14 +609,23 @@ module.exports = {
     ensureRecruiterData,
     updateCompanyProfile,
     getCompanyProfile,
+=======
+module.exports = {
+    updateCompanyProfile,
+>>>>>>> origin/vedi
     createJob,
     getRecruiterJobs,
     updateJob,
     deleteJob,
     getApplicants,
+<<<<<<< HEAD
     updateApplicationStatus,
     shortlistApplication,
     rejectApplication,
     getCandidateRecommendations,
     getDashboardStats,
 };
+=======
+    updateApplicationStatus
+};
+>>>>>>> origin/vedi

@@ -68,6 +68,7 @@ const userSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Application'
     }],
+<<<<<<< HEAD
     // Recruiter Approval & Management
     isApproved: {
         type: Boolean,
@@ -82,6 +83,8 @@ const userSchema = new mongoose.Schema({
             return this.role === 'Recruiter' ? 'Pending' : 'Approved';
         }
     },
+=======
+>>>>>>> origin/vedi
     // Recruiter Fields
     company: {
         type: mongoose.Schema.Types.ObjectId,
@@ -92,9 +95,15 @@ const userSchema = new mongoose.Schema({
 });
 
 // Hash password before saving
+<<<<<<< HEAD
 userSchema.pre('save', async function () {
     if (!this.isModified('password')) {
         return;
+=======
+userSchema.pre('save', async function (next) {
+    if (!this.isModified('password')) {
+        next();
+>>>>>>> origin/vedi
     }
     const salt = await bcrypt.genSalt(10);
     this.password = await bcrypt.hash(this.password, salt);

@@ -7,16 +7,21 @@ const {
     deleteJob, 
     getCompanies, 
     getDashboardAnalytics,
+<<<<<<< HEAD
     getReports,
     getPendingRecruiters,
     approveRecruiter,
     rejectRecruiter
+=======
+    getReports
+>>>>>>> origin/vedi
 } = require('../controllers/adminController');
 const { protect, authorize } = require('../middlewares/authMiddleware');
 
 router.use(protect);
 router.use(authorize('Admin'));
 
+<<<<<<< HEAD
 router.route('/pending-recruiters')
     .get(getPendingRecruiters);
 
@@ -26,6 +31,8 @@ router.route('/approve-recruiter/:id')
 router.route('/reject-recruiter/:id')
     .put(rejectRecruiter);
 
+=======
+>>>>>>> origin/vedi
 router.route('/users')
     .get(getUsers);
 

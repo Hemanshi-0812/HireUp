@@ -1,5 +1,6 @@
 const Job = require('../models/Job');
 const Application = require('../models/Application');
+<<<<<<< HEAD
 const Company = require('../models/Company');
 const notify = require('../utils/notify');
 
@@ -74,6 +75,16 @@ const getActiveJobs = async (req, res) => {
             totalPages: Math.ceil(total / limitNum),
             totalResults: total,
         });
+=======
+
+// @desc    Get all active jobs
+// @route   GET /api/jobs
+// @access  Public
+const getActiveJobs = async (req, res) => {
+    try {
+        const jobs = await Job.find({ status: 'Open' }).populate('company', 'name location logo');
+        res.json(jobs);
+>>>>>>> origin/vedi
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: 'Server error' });
@@ -101,13 +112,21 @@ const getJobById = async (req, res) => {
 // @access  Private (Candidate)
 const applyForJob = async (req, res) => {
     try {
+<<<<<<< HEAD
         const { resumeId } = req.body;
+=======
+        const { resumeId } = req.body; // Expecting resume ObjectId
+>>>>>>> origin/vedi
 
         const job = await Job.findById(req.params.id);
         if (!job) {
             return res.status(404).json({ message: 'Job not found' });
         }
 
+<<<<<<< HEAD
+=======
+        // Check if already applied
+>>>>>>> origin/vedi
         const existingApplication = await Application.findOne({
             job: req.params.id,
             candidate: req.user.id
@@ -123,6 +142,7 @@ const applyForJob = async (req, res) => {
             resume: resumeId
         });
 
+<<<<<<< HEAD
         job.applicants.push(application._id);
         await job.save();
 
@@ -133,6 +153,12 @@ const applyForJob = async (req, res) => {
             actionUrl: `/recruiter/jobs/${job._id}/applicants`,
         });
 
+=======
+        // Add to job applicants
+        job.applicants.push(application._id);
+        await job.save();
+
+>>>>>>> origin/vedi
         res.status(201).json(application);
     } catch (error) {
         console.error(error);
@@ -144,4 +170,8 @@ module.exports = {
     getActiveJobs,
     getJobById,
     applyForJob
+<<<<<<< HEAD
 };
+=======
+};
+>>>>>>> origin/vedi

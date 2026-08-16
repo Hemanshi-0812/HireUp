@@ -1,5 +1,6 @@
 const axios = require('axios');
 
+<<<<<<< HEAD
 // NOTE: process.env.AI_SERVICE_URL points at the AI service's root API path
 // (e.g. http://localhost:8000/api) and is shared with aiController. The
 // FastAPI service mounts these "advanced" routes under /api/advanced, so we
@@ -7,6 +8,9 @@ const axios = require('axios');
 // defaulted env var (which the shared env var would silently override).
 const AI_SERVICE_ROOT = process.env.AI_SERVICE_URL || 'http://localhost:8000/api';
 const AI_SERVICE_URL = `${AI_SERVICE_ROOT.replace(/\/$/, '')}/advanced`;
+=======
+const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://localhost:8000/api/advanced';
+>>>>>>> origin/vedi
 
 const proxyToAiService = async (req, res, endpoint) => {
     try {

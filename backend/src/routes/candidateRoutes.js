@@ -1,7 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const { updateProfile, getProfile, saveJob, getApplicationHistory } = require('../controllers/candidateController');
+<<<<<<< HEAD
 const { getCandidateInterviews } = require('../controllers/interviewController');
+=======
+>>>>>>> origin/vedi
 const { protect, authorize } = require('../middlewares/authMiddleware');
 
 router.use(protect);
@@ -17,7 +20,11 @@ router.route('/saved-jobs/:id')
 router.route('/applications')
     .get(getApplicationHistory);
 
+<<<<<<< HEAD
 router.route('/interviews')
     .get(getCandidateInterviews);
 
 module.exports = router;
+=======
+module.exports = router;
+>>>>>>> origin/vedi

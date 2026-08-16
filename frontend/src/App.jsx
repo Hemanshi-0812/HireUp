@@ -9,7 +9,10 @@ import DashboardLayout from './layouts/DashboardLayout';
 
 // Pages
 import Landing from './pages/Landing';
+<<<<<<< HEAD
 import Contact from './pages/Contact';
+=======
+>>>>>>> origin/vedi
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import ForgotPassword from './pages/auth/ForgotPassword';
@@ -18,6 +21,7 @@ import CandidateDashboard from './pages/dashboards/CandidateDashboard';
 import RecruiterDashboard from './pages/dashboards/RecruiterDashboard';
 import AdminDashboard from './pages/dashboards/AdminDashboard';
 
+<<<<<<< HEAD
 // Recruiter pages
 import CompanyProfile from './pages/recruiter/CompanyProfile';
 import Jobs from './pages/recruiter/Jobs';
@@ -25,6 +29,8 @@ import JobApplicants from './pages/recruiter/JobApplicants';
 import Interviews from './pages/recruiter/Interviews';
 import LiveInterview from './pages/recruiter/LiveInterview';
 
+=======
+>>>>>>> origin/vedi
 // Protected Route Component
 const ProtectedRoute = ({ children, allowedRoles }) => {
     const { user, loading } = React.useContext(AuthContext);
@@ -42,10 +48,13 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
     return children;
 };
 
+<<<<<<< HEAD
 const RecruiterRoute = ({ children }) => (
     <ProtectedRoute allowedRoles={['Recruiter']}>{children}</ProtectedRoute>
 );
 
+=======
+>>>>>>> origin/vedi
 const App = () => {
     return (
         <AuthProvider>
@@ -54,7 +63,10 @@ const App = () => {
                     {/* Public Routes */}
                     <Route element={<MainLayout />}>
                         <Route path="/" element={<Landing />} />
+<<<<<<< HEAD
                         <Route path="/contact" element={<Contact />} />
+=======
+>>>>>>> origin/vedi
                     </Route>
 
                     {/* Auth Routes */}
@@ -73,6 +85,7 @@ const App = () => {
                             </ProtectedRoute>
                         } />
                         <Route path="/recruiter-dashboard" element={
+<<<<<<< HEAD
                             <RecruiterRoute>
                                 <RecruiterDashboard />
                             </RecruiterRoute>
@@ -101,6 +114,11 @@ const App = () => {
                             <RecruiterRoute>
                                 <LiveInterview />
                             </RecruiterRoute>
+=======
+                            <ProtectedRoute allowedRoles={['Recruiter']}>
+                                <RecruiterDashboard />
+                            </ProtectedRoute>
+>>>>>>> origin/vedi
                         } />
                         <Route path="/admin-dashboard" element={
                             <ProtectedRoute allowedRoles={['Admin']}>
@@ -108,7 +126,11 @@ const App = () => {
                             </ProtectedRoute>
                         } />
                     </Route>
+<<<<<<< HEAD
 
+=======
+                    
+>>>>>>> origin/vedi
                     {/* Fallback */}
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>

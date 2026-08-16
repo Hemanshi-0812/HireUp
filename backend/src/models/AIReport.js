@@ -17,9 +17,16 @@ const aiReportSchema = new mongoose.Schema({
         required: true,
     },
     resumeId: {
+<<<<<<< HEAD
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Resume',
     },  
+=======
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Resume',
+        required: true,
+    },
+>>>>>>> origin/vedi
     atsScore: {
         type: Number,
         default: 0,

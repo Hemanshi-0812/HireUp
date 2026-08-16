@@ -61,6 +61,7 @@ const getReport = async (req, res) => {
     }
 };
 
+<<<<<<< HEAD
 // @desc    Generate AI Job Description
 // @route   POST /api/ai/generate-jd
 // @access  Private (Recruiter)
@@ -129,4 +130,9 @@ module.exports = {
     analyzeApplication,
     getReport,
     generateJobDescription
+=======
+module.exports = {
+    analyzeApplication,
+    getReport
+>>>>>>> origin/vedi
 };
