@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+spacy
+sentence-transformers
+scikit-learn
+pymongo
+python-dotenv
+requests
+PyPDF2
+pydantic
+google-generativeai
