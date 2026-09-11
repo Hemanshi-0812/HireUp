@@ -31,16 +31,11 @@ export const getAIReport = (applicationId) =>
     api.get(`/ai/reports/${applicationId}`);
 
 // ---- AI job description generation ----
-export const generateJobDescription = (title, requirements, companyName) =>
-    api.post('/ai/generate-jd', {
-        title,
-        skills: requirements,
-        companyName: companyName || 'Our Company',
-    });
+export const generateJobDescription = (title, requirements, company_info) =>
+    api.post('/ai/generate-jd', { title, skills: requirements, companyName: company_info });
 
 // ---- Interview scheduling ----
 export const getRecruiterInterviews = (params) => api.get('/recruiters/interviews', { params });
-export const getCandidateInterviews = () => api.get('/candidates/interviews');
 export const scheduleInterview = (data) => api.post('/recruiters/interviews', data);
 export const updateInterview = (id, data) => api.put(`/recruiters/interviews/${id}`, data);
 

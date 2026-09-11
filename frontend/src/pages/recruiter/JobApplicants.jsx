@@ -40,7 +40,7 @@ const JobApplicants = () => {
 
     const [interviewTarget, setInterviewTarget] = useState(null);
     const [interviewForm, setInterviewForm] = useState({
-        scheduledAt: '', durationMinutes: 30, mode: 'Online', location: '', round: 'Screening', notes: '',
+        scheduledAt: '', durationMinutes: 30, mode: 'Video', location: '', round: 'Screening', notes: '',
     });
     const [scheduling, setScheduling] = useState(false);
     const [scheduleError, setScheduleError] = useState(null);
@@ -145,16 +145,10 @@ const JobApplicants = () => {
     const openSchedule = (application) => {
         setInterviewTarget(application);
         setInterviewForm({
-            scheduledAt: '', durationMinutes: 30, mode: 'Online', location: '', round: 'Screening', notes: '',
+            scheduledAt: '', durationMinutes: 30, mode: 'Video', location: '', round: 'Screening', notes: '',
         });
         setScheduleError(null);
         setScheduleSuccess(false);
-    };
-
-    const normalizeModeForServer = (mode) => {
-        if (mode === 'Offline') return 'In-Person';
-        if (mode === 'Online') return 'Video';
-        return mode;
     };
 
     const handleInterviewFormChange = (e) => {
@@ -172,7 +166,7 @@ const JobApplicants = () => {
                 applicationId: interviewTarget._id,
                 scheduledAt: new Date(interviewForm.scheduledAt).toISOString(),
                 durationMinutes: Number(interviewForm.durationMinutes) || 30,
-                mode: normalizeModeForServer(interviewForm.mode),
+                mode: interviewForm.mode,
                 location: interviewForm.location,
                 round: interviewForm.round,
                 notes: interviewForm.notes,
@@ -472,8 +466,9 @@ const JobApplicants = () => {
                                     onChange={handleInterviewFormChange}
                                     className="block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm text-sm dark:bg-slate-700 dark:text-white"
                                 >
-                                    <option value="Online">Online Interview</option>
-                                    <option value="Offline">Offline / In-person Interview</option>
+                                    <option value="Video">Video</option>
+                                    <option value="Phone">Phone</option>
+                                    <option value="In-Person">In-Person</option>
                                 </select>
                             </div>
                             <div>
@@ -496,7 +491,7 @@ const JobApplicants = () => {
                                 value={interviewForm.location}
                                 onChange={handleInterviewFormChange}
                                 className="block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm text-sm dark:bg-slate-700 dark:text-white"
-                                placeholder={interviewForm.mode === 'Offline' ? 'Office address or in-person meeting location' : 'https://meet.google.com/... or video room link'}
+                                placeholder="https://meet.google.com/... or office address"
                             />
                         </div>
                         <div>

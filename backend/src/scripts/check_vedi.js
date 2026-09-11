@@ -22,11 +22,6 @@ const check = async () => {
         const jobIds = jobs.map(j => j._id);
         const apps = await Application.find({ job: { $in: jobIds } });
         console.log('Apps count:', apps.length);
-        const statusCounts = apps.reduce((acc, a) => {
-            acc[a.status] = (acc[a.status] || 0) + 1;
-            return acc;
-        }, {});
-        console.log('Apps by status:', statusCounts);
 
         const ivs = await Interview.find({ recruiter: vedi._id });
         console.log('Interviews count:', ivs.length);

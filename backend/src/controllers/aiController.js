@@ -61,7 +61,6 @@ const getReport = async (req, res) => {
     }
 };
 
-<<<<<<< HEAD
 // @desc    Generate AI Job Description
 // @route   POST /api/ai/generate-jd
 // @access  Private (Recruiter)
@@ -81,16 +80,16 @@ const generateJobDescription = async (req, res) => {
             // Attempt to fetch from AI Service / Gemini API
             const response = await axios.post(`${AI_SERVICE_URL}/generate-jd`, {
                 title,
-                requirements: skillList,
-                company_info: company,
+                skills: skillList,
+                experienceLevel: level,
+                company: company
             }, { timeout: 3000 });
 
-            if (response.data && response.data.job_description) {
-                return res.json({ jobDescription: response.data.job_description });
+            if (response.data && response.data.jobDescription) {
+                return res.json({ jobDescription: response.data.jobDescription });
             }
         } catch (err) {
             // Fall back to intelligent template generator
-            console.warn('AI service JD generation failed, using fallback template:', err.message);
         }
 
         const generatedJD = `## About ${company}
@@ -130,9 +129,4 @@ module.exports = {
     analyzeApplication,
     getReport,
     generateJobDescription
-=======
-module.exports = {
-    analyzeApplication,
-    getReport
->>>>>>> origin/vedi
 };

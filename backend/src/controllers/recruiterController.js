@@ -1,15 +1,10 @@
-<<<<<<< HEAD
 const axios = require('axios');
-=======
->>>>>>> origin/vedi
 const Company = require('../models/Company');
 const Job = require('../models/Job');
 const Application = require('../models/Application');
 const User = require('../models/User');
-<<<<<<< HEAD
 const Interview = require('../models/Interview');
 const AIReport = require('../models/AIReport');
-const Resume = require('../models/Resume');
 const notify = require('../utils/notify');
 
 const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://localhost:8000/api';
@@ -96,8 +91,7 @@ const ensureRecruiterData = async (recruiterId) => {
                 { name: 'Michael Brown', email: 'michael.brown@example.com', skills: ['Node.js', 'Express', 'PostgreSQL', 'Microservices', 'Redis'] }
             ];
 
-           const createdCandidates = [];
-            const candidateResumeIds = [];
+            const createdCandidates = [];
             for (let c of candidateData) {
                 let existing = await User.findOne({ email: c.email });
                 if (!existing) {
@@ -112,30 +106,16 @@ const ensureRecruiterData = async (recruiterId) => {
                     });
                 }
                 createdCandidates.push(existing);
-
-                let resume = await Resume.findOne({ candidate: existing._id });
-                if (!resume) {
-                    resume = await Resume.create({
-                        candidate: existing._id,
-                        fileName: `${existing.name.replace(/\s+/g, '_')}_Resume.pdf`,
-                        fileUrl: 'https://example.com/sample-resume.pdf',
-                        cloudinaryId: `sample_resume_${existing._id}`,
-                    });
-                }
-                candidateResumeIds.push(resume._id);
             }
 
-            // Create sample applications. Index jobs with modulo so this never
-            // crashes regardless of how many jobs the recruiter actually has
-            // (e.g. fewer than 4 because they created some manually already).
-            const jobAt = (i) => jobs[i % jobs.length]._id;
+            // Create sample applications
             const applications = [
-                { job: jobAt(0), candidate: createdCandidates[0]._id, resume: candidateResumeIds[0], status: 'Shortlisted', notes: 'Top fit for MERN stack' },
-                { job: jobAt(0), candidate: createdCandidates[2]._id, resume: candidateResumeIds[2], status: 'Interviewing', notes: 'Strong React background' },
-                { job: jobAt(1), candidate: createdCandidates[1]._id, resume: candidateResumeIds[1], status: 'Interviewing', notes: 'Excellent PyTorch experience' },
-                { job: jobAt(2), candidate: createdCandidates[2]._id, resume: candidateResumeIds[2], status: 'Shortlisted', notes: 'Great frontend portfolio' },
-                { job: jobAt(3), candidate: createdCandidates[3]._id, resume: candidateResumeIds[3], status: 'Reviewed', notes: 'Solid AWS experience' },
-                { job: jobAt(0), candidate: createdCandidates[4]._id, resume: candidateResumeIds[4], status: 'Applied', notes: 'Submitted resume' }
+                { job: jobs[0]._id, candidate: createdCandidates[0]._id, status: 'Shortlisted', notes: 'Top fit for MERN stack' },
+                { job: jobs[0]._id, candidate: createdCandidates[2]._id, status: 'Interviewing', notes: 'Strong React background' },
+                { job: jobs[1]._id, candidate: createdCandidates[1]._id, status: 'Interviewing', notes: 'Excellent PyTorch experience' },
+                { job: jobs[2]._id, candidate: createdCandidates[2]._id, status: 'Shortlisted', notes: 'Great frontend portfolio' },
+                { job: jobs[3]._id, candidate: createdCandidates[3]._id, status: 'Reviewed', notes: 'Solid AWS experience' },
+                { job: jobs[0]._id, candidate: createdCandidates[4]._id, status: 'Applied', notes: 'Submitted resume' }
             ];
 
             const createdApps = await Application.insertMany(applications);
@@ -159,66 +139,48 @@ const ensureRecruiterData = async (recruiterId) => {
                 });
             }
 
-        }
+            // Create 3 upcoming interviews
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(14, 0, 0);
 
-        // Ensure at least a couple of upcoming interviews exist for any
-        // applications already marked "Interviewing". This is intentionally
-        // decoupled from the application-seeding block above so that accounts
-        // which already have applications (e.g. from an earlier run that
-        // failed partway through) still get repaired instead of being
-        // permanently skipped.
-        const existingInterviewCount = await Interview.countDocuments({ recruiter: recruiterId });
-        if (existingInterviewCount === 0) {
-            const interviewingApps = await Application.find({ job: { $in: jobIds }, status: 'Interviewing' })
-                .limit(2);
+            const inTwoDays = new Date();
+            inTwoDays.setDate(inTwoDays.getDate() + 2);
+            inTwoDays.setHours(11, 30, 0);
 
-            if (interviewingApps.length > 0) {
-                const tomorrow = new Date();
-                tomorrow.setDate(tomorrow.getDate() + 1);
-                tomorrow.setHours(14, 0, 0);
-
-                const inTwoDays = new Date();
-                inTwoDays.setDate(inTwoDays.getDate() + 2);
-                inTwoDays.setHours(11, 30, 0);
-
-                const interviewDefaults = [
-                    {
-                        scheduledAt: tomorrow,
-                        durationMinutes: 45,
-                        mode: 'Video',
-                        location: 'https://meet.google.com/abc-hireup-tech',
-                        round: 'Technical Deep Dive',
-                        notes: 'Focus on System Architecture and React hooks performance',
-                    },
-                    {
-                        scheduledAt: inTwoDays,
-                        durationMinutes: 60,
-                        mode: 'Video',
-                        location: 'https://meet.google.com/xyz-hireup-ai',
-                        round: 'Machine Learning Design Round',
-                        notes: 'Evaluate LLM pipeline and vector search knowledge',
-                    },
-                ];
-
-                const interviewsToCreate = interviewingApps.map((app, idx) => ({
-                    application: app._id,
-                    candidate: app.candidate,
+            await Interview.insertMany([
+                {
+                    application: createdApps[1]._id,
+                    candidate: createdCandidates[2]._id,
                     recruiter: recruiterId,
-                    job: app.job,
-                    status: 'Scheduled',
-                    ...interviewDefaults[idx % interviewDefaults.length],
-                }));
-
-                await Interview.insertMany(interviewsToCreate);
-            }
+                    job: jobs[0]._id,
+                    scheduledAt: tomorrow,
+                    durationMinutes: 45,
+                    mode: 'Video',
+                    location: 'https://meet.google.com/abc-hireup-tech',
+                    round: 'Technical Deep Dive',
+                    notes: 'Focus on System Architecture and React hooks performance',
+                    status: 'Scheduled'
+                },
+                {
+                    application: createdApps[2]._id,
+                    candidate: createdCandidates[1]._id,
+                    recruiter: recruiterId,
+                    job: jobs[1]._id,
+                    scheduledAt: inTwoDays,
+                    durationMinutes: 60,
+                    mode: 'Video',
+                    location: 'https://meet.google.com/xyz-hireup-ai',
+                    round: 'Machine Learning Design Round',
+                    notes: 'Evaluate LLM pipeline and vector search knowledge',
+                    status: 'Scheduled'
+                }
+            ]);
         }
     } catch (err) {
         console.error('Auto seed recruiter data error:', err.message);
-        console.error(err.stack);
     }
 };
-=======
->>>>>>> origin/vedi
 
 // @desc    Create or update company profile
 // @route   POST /api/recruiters/company
@@ -226,18 +188,10 @@ const ensureRecruiterData = async (recruiterId) => {
 const updateCompanyProfile = async (req, res) => {
     try {
         const { name, description, website, location, logo } = req.body;
-<<<<<<< HEAD
 
         let company = await Company.findOne({ recruiters: req.user.id });
 
         if (company) {
-=======
-        
-        let company = await Company.findOne({ recruiters: req.user.id });
-
-        if (company) {
-            // Update
->>>>>>> origin/vedi
             company.name = name || company.name;
             company.description = description || company.description;
             company.website = website || company.website;
@@ -245,10 +199,6 @@ const updateCompanyProfile = async (req, res) => {
             company.logo = logo || company.logo;
             await company.save();
         } else {
-<<<<<<< HEAD
-=======
-            // Create
->>>>>>> origin/vedi
             company = await Company.create({
                 name,
                 description,
@@ -257,10 +207,6 @@ const updateCompanyProfile = async (req, res) => {
                 logo,
                 recruiters: [req.user.id]
             });
-<<<<<<< HEAD
-=======
-            // Update user's company ref
->>>>>>> origin/vedi
             const user = await User.findById(req.user.id);
             user.company = company._id;
             await user.save();
@@ -273,7 +219,6 @@ const updateCompanyProfile = async (req, res) => {
     }
 };
 
-<<<<<<< HEAD
 // @desc    Get the recruiter's company profile
 // @route   GET /api/recruiters/company
 // @access  Private (Recruiter)
@@ -291,8 +236,6 @@ const getCompanyProfile = async (req, res) => {
     }
 };
 
-=======
->>>>>>> origin/vedi
 // @desc    Create a job
 // @route   POST /api/recruiters/jobs
 // @access  Private (Recruiter)
@@ -328,10 +271,7 @@ const createJob = async (req, res) => {
 // @access  Private (Recruiter)
 const getRecruiterJobs = async (req, res) => {
     try {
-<<<<<<< HEAD
         await ensureRecruiterData(req.user.id);
-=======
->>>>>>> origin/vedi
         const jobs = await Job.find({ recruiter: req.user.id }).populate('applicants');
         res.json(jobs);
     } catch (error) {
@@ -346,11 +286,7 @@ const getRecruiterJobs = async (req, res) => {
 const updateJob = async (req, res) => {
     try {
         const job = await Job.findById(req.params.id);
-<<<<<<< HEAD
 
-=======
-        
->>>>>>> origin/vedi
         if (!job) {
             return res.status(404).json({ message: 'Job not found' });
         }
@@ -373,11 +309,7 @@ const updateJob = async (req, res) => {
 const deleteJob = async (req, res) => {
     try {
         const job = await Job.findById(req.params.id);
-<<<<<<< HEAD
 
-=======
-        
->>>>>>> origin/vedi
         if (!job) {
             return res.status(404).json({ message: 'Job not found' });
         }
@@ -415,11 +347,7 @@ const getApplicants = async (req, res) => {
     }
 };
 
-<<<<<<< HEAD
 // @desc    Update application status (generic ATS workflow transition)
-=======
-// @desc    Update application status (e.g., schedule interview)
->>>>>>> origin/vedi
 // @route   PUT /api/recruiters/applications/:id
 // @access  Private (Recruiter)
 const updateApplicationStatus = async (req, res) => {
@@ -439,7 +367,6 @@ const updateApplicationStatus = async (req, res) => {
         application.notes = notes || application.notes;
 
         const updatedApplication = await application.save();
-<<<<<<< HEAD
 
         if (status) {
             await notify({
@@ -450,8 +377,6 @@ const updateApplicationStatus = async (req, res) => {
             });
         }
 
-=======
->>>>>>> origin/vedi
         res.json(updatedApplication);
     } catch (error) {
         console.error(error);
@@ -459,7 +384,6 @@ const updateApplicationStatus = async (req, res) => {
     }
 };
 
-<<<<<<< HEAD
 // @desc    Shortlist a candidate's application
 // @route   PUT /api/recruiters/applications/:id/shortlist
 // @access  Private (Recruiter)
@@ -609,23 +533,14 @@ module.exports = {
     ensureRecruiterData,
     updateCompanyProfile,
     getCompanyProfile,
-=======
-module.exports = {
-    updateCompanyProfile,
->>>>>>> origin/vedi
     createJob,
     getRecruiterJobs,
     updateJob,
     deleteJob,
     getApplicants,
-<<<<<<< HEAD
     updateApplicationStatus,
     shortlistApplication,
     rejectApplication,
     getCandidateRecommendations,
     getDashboardStats,
 };
-=======
-    updateApplicationStatus
-};
->>>>>>> origin/vedi

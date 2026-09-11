@@ -1,11 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { CalendarClock, Video, Phone, MapPin, Star, PlayCircle } from 'lucide-react';
+import { CalendarClock, Video, Phone, MapPin, Star } from 'lucide-react';
 import Modal from '../../components/Modal';
 import StatusBadge from '../../components/StatusBadge';
 import { getRecruiterInterviews, updateInterview } from '../../services/recruiterApi';
 
-const MODE_ICON = { Video, Phone, 'In-Person': MapPin, Online: Video, Offline: MapPin };
+const MODE_ICON = { Video, Phone, 'In-Person': MapPin };
 
 const STATUS_FILTERS = ['All', 'Scheduled', 'Completed', 'Cancelled', 'Rescheduled', 'No-Show'];
 
@@ -142,40 +141,15 @@ const Interviews = () => {
                                     <span className="mx-2 text-slate-300 dark:text-slate-600">•</span>
                                     {iv.round}
                                 </div>
-                                <div className="flex items-center gap-2 shrink-0">
-                                    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${
-                                        iv.mode === 'In-Person' || iv.mode === 'Offline'
-                                            ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300'
-                                            : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300'
-                                    }`}>
-                                        <ModeIcon size={12} />
-                                        {iv.mode === 'In-Person' || iv.mode === 'Offline' ? 'In-person' : 'Online'}
-                                    </span>
+                                <div className="flex items-center gap-1 text-sm text-slate-500 dark:text-slate-400 shrink-0">
+                                    <ModeIcon size={15} /> {iv.mode}
                                 </div>
                                 {iv.rating && (
                                     <div className="flex items-center gap-1 text-sm text-amber-500 shrink-0">
                                         <Star size={15} fill="currentColor" /> {iv.rating}/5
                                     </div>
                                 )}
-                                <div className="flex items-center gap-2 shrink-0">
-                                    <StatusBadge status={iv.status} />
-                                    {iv.mode === 'In-Person' || iv.mode === 'Offline' ? (
-                                        <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200">
-                                            <MapPin size={14} />
-                                            In-person
-                                        </span>
-                                    ) : (
-                                        <Link
-                                            to={`/recruiter/interviews/${iv._id}/live`}
-                                            state={{ interview: iv }}
-                                            onClick={(e) => e.stopPropagation()}
-                                            className="inline-flex items-center gap-1 rounded-md bg-primary-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-primary-700"
-                                        >
-                                            <PlayCircle size={14} />
-                                            Join Live
-                                        </Link>
-                                    )}
-                                </div>
+                                <StatusBadge status={iv.status} />
                             </button>
                         );
                     })}

@@ -1,9 +1,8 @@
 import React, { useContext } from 'react';
-<<<<<<< HEAD
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import NotificationBell from '../components/NotificationBell';
-import { LogOut, Building2, Briefcase, CalendarClock, ExternalLink, LayoutDashboard } from 'lucide-react';
+import { LogOut, Home, Building2, Briefcase, CalendarClock, Users, Globe, LayoutDashboard } from 'lucide-react';
 
 const NAV_ITEMS = {
     Recruiter: [
@@ -19,26 +18,17 @@ const NAV_ITEMS = {
         { to: '/admin-dashboard', label: 'Dashboard', icon: LayoutDashboard },
     ],
 };
-=======
-import { Outlet, Link, useNavigate } from 'react-router-dom';
-import { AuthContext } from '../context/AuthContext';
-import { LogOut, Home, User, Settings } from 'lucide-react';
->>>>>>> origin/vedi
 
 const DashboardLayout = () => {
     const { user, logout } = useContext(AuthContext);
     const navigate = useNavigate();
-<<<<<<< HEAD
     const location = useLocation();
-=======
->>>>>>> origin/vedi
 
     const handleLogout = () => {
         logout();
         navigate('/login');
     };
 
-<<<<<<< HEAD
     const navItems = NAV_ITEMS[user?.role] || [];
 
     return (
@@ -80,6 +70,17 @@ const DashboardLayout = () => {
                         })}
                     </nav>
                 </div>
+
+                {/* Sidebar Footer Link to Home */}
+                <div className="p-4 border-t border-slate-150 dark:border-slate-700 space-y-2">
+                    <Link
+                        to="/"
+                        className="flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-primary-50 dark:hover:bg-slate-700 hover:text-primary-600 transition"
+                    >
+                        <Globe size={18} className="text-primary-600" />
+                        <span>Back to Home Page</span>
+                    </Link>
+                </div>
             </aside>
 
             {/* Main Content Area */}
@@ -93,14 +94,13 @@ const DashboardLayout = () => {
                     </div>
 
                     <div className="flex items-center gap-4">
-                        {/* Exit to the public site */}
+                        {/* Go to Home Page Button */}
                         <Link
                             to="/"
-                            title="Leave the dashboard and view the public HireUp site"
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600 rounded-lg transition"
                         >
-                            <ExternalLink size={15} />
-                            <span>View Site</span>
+                            <Home size={15} />
+                            <span>Home Page</span>
                         </Link>
 
                         <NotificationBell />
@@ -119,42 +119,6 @@ const DashboardLayout = () => {
                 </header>
 
                 {/* Body Content */}
-=======
-    return (
-        <div className="flex h-screen bg-slate-100 dark:bg-slate-900">
-            {/* Sidebar */}
-            <aside className="w-64 bg-white dark:bg-slate-800 shadow-md">
-                <div className="h-16 flex items-center px-6 font-bold text-xl text-primary-600 border-b dark:border-slate-700">
-                    HireUp
-                </div>
-                <nav className="p-4 space-y-2">
-                    <Link to={`/${user?.role.toLowerCase()}-dashboard`} className="flex items-center space-x-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 p-2 rounded-md">
-                        <Home size={20} />
-                        <span>Dashboard</span>
-                    </Link>
-                    <div className="flex items-center space-x-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 p-2 rounded-md cursor-pointer">
-                        <User size={20} />
-                        <span>Profile</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 p-2 rounded-md cursor-pointer">
-                        <Settings size={20} />
-                        <span>Settings</span>
-                    </div>
-                </nav>
-            </aside>
-
-            {/* Main Content */}
-            <div className="flex-1 flex flex-col overflow-hidden">
-                <header className="h-16 bg-white dark:bg-slate-800 shadow-sm flex items-center justify-between px-6">
-                    <div className="text-slate-800 dark:text-white font-semibold">
-                        Welcome, {user?.name} ({user?.role})
-                    </div>
-                    <button onClick={handleLogout} className="flex items-center space-x-1 text-slate-600 dark:text-slate-300 hover:text-red-500">
-                        <LogOut size={20} />
-                        <span>Logout</span>
-                    </button>
-                </header>
->>>>>>> origin/vedi
                 <main className="flex-1 overflow-x-hidden overflow-y-auto bg-slate-50 dark:bg-slate-900 p-6">
                     <Outlet />
                 </main>
@@ -163,8 +127,4 @@ const DashboardLayout = () => {
     );
 };
 
-<<<<<<< HEAD
 export default DashboardLayout;
-=======
-export default DashboardLayout;
->>>>>>> origin/vedi

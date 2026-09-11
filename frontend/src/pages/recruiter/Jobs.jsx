@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Search, Pencil, Trash2, Users, Sparkles, X as XIcon, CalendarPlus } from 'lucide-react';
+import { Plus, Search, Pencil, Trash2, Users, Sparkles, X as XIcon } from 'lucide-react';
 import Modal from '../../components/Modal';
 import StatusBadge from '../../components/StatusBadge';
 import {
@@ -116,23 +116,13 @@ const Jobs = () => {
         try {
             const res = await generateJobDescription(
                 form.title,
-                form.requirementsText || 'General industry skills',
-                'Our Company'
+                form.requirementsText || 'Not specified',
+                form.location ? `Role based in ${form.location}` : ''
             );
-
-            const generated =
-                res.data?.jobDescription ||
-                res.data?.job_description ||
-                res.data?.description ||
-                '';
-
-            if (!generated) {
-                throw new Error('AI returned an empty description.');
-            }
-
-            setForm((f) => ({ ...f, description: generated }));
+            const generated = res.data.job_description || res.data.description || '';
+            setForm((f) => ({ ...f, description: generated || f.description }));
         } catch (err) {
-            setFormError(err.response?.data?.message || err.message || 'AI generation failed. Try again or write manually.');
+            setFormError(err.response?.data?.message || 'AI generation failed. Try again or write manually.');
         } finally {
             setGenerating(false);
         }
@@ -288,17 +278,10 @@ const Jobs = () => {
                                         <div className="flex items-center justify-end gap-1">
                                             <Link
                                                 to={`/recruiter/jobs/${job._id}/applicants`}
-                                                title="View applicants and schedule interviews"
+                                                title="View applicants"
                                                 className="p-2 text-slate-500 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-slate-700 rounded-md"
                                             >
                                                 <Users size={16} />
-                                            </Link>
-                                            <Link
-                                                to={`/recruiter/jobs/${job._id}/applicants`}
-                                                title="Schedule interview"
-                                                className="p-2 text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-slate-700 rounded-md"
-                                            >
-                                                <CalendarPlus size={16} />
                                             </Link>
                                             <button
                                                 title="Edit job"

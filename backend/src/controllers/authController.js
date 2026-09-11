@@ -20,20 +20,16 @@ const registerUser = async (req, res) => {
             return res.status(400).json({ message: 'User already exists' });
         }
 
-<<<<<<< HEAD
         // Prevent public Admin registration
         if (role === 'Admin') {
             return res.status(403).json({ message: 'Admin accounts cannot be registered publicly.' });
         }
 
         const isRecruiter = role === 'Recruiter';
-=======
->>>>>>> origin/vedi
         const user = await User.create({
             name,
             email,
             password,
-<<<<<<< HEAD
             role: isRecruiter ? 'Recruiter' : 'Candidate',
             approvalStatus: isRecruiter ? 'Pending' : 'Approved',
             isApproved: !isRecruiter
@@ -54,21 +50,12 @@ const registerUser = async (req, res) => {
                 });
             }
 
-=======
-            role,
-        });
-
-        if (user) {
->>>>>>> origin/vedi
             res.status(201).json({
                 _id: user._id,
                 name: user.name,
                 email: user.email,
                 role: user.role,
-<<<<<<< HEAD
                 approvalStatus: 'Approved',
-=======
->>>>>>> origin/vedi
                 token: generateToken(user._id),
             });
         } else {
@@ -89,7 +76,6 @@ const loginUser = async (req, res) => {
         const user = await User.findOne({ email });
 
         if (user && (await user.matchPassword(password))) {
-<<<<<<< HEAD
             // Check recruiter admin approval
             if (user.role === 'Recruiter') {
                 if (user.approvalStatus === 'Pending' || user.isApproved === false) {
@@ -106,17 +92,12 @@ const loginUser = async (req, res) => {
                 }
             }
 
-=======
->>>>>>> origin/vedi
             res.json({
                 _id: user._id,
                 name: user.name,
                 email: user.email,
                 role: user.role,
-<<<<<<< HEAD
                 approvalStatus: user.approvalStatus || 'Approved',
-=======
->>>>>>> origin/vedi
                 token: generateToken(user._id),
             });
         } else {

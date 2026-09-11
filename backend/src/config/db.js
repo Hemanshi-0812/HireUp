@@ -2,7 +2,6 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
     try {
-<<<<<<< HEAD
         const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/hireup';
         const conn = await mongoose.connect(uri, {
             serverSelectionTimeoutMS: 5000
@@ -27,15 +26,6 @@ const connectDB = async () => {
         }
     } catch (error) {
         console.warn(`MongoDB Connection Warning: ${error.message}. Server running with fallback memory mode.`);
-=======
-        const conn = await mongoose.connect(process.env.MONGODB_URI, {
-            // Options are no longer required in Mongoose 6+ but keeping structure clean
-        });
-        console.log(`MongoDB Connected: ${conn.connection.host}`);
-    } catch (error) {
-        console.error(`Error: ${error.message}`);
-        process.exit(1);
->>>>>>> origin/vedi
     }
 };
 

@@ -18,11 +18,7 @@ const applicationSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-<<<<<<< HEAD
         enum: ['Applied', 'Reviewed', 'Shortlisted', 'Interviewing', 'Offered', 'Rejected'],
-=======
-        enum: ['Applied', 'Reviewed', 'Interviewing', 'Offered', 'Rejected'],
->>>>>>> origin/vedi
         default: 'Applied',
     },
     notes: {
@@ -33,8 +29,4 @@ const applicationSchema = new mongoose.Schema({
 });
 
 const Application = mongoose.model('Application', applicationSchema);
-<<<<<<< HEAD
 module.exports = Application;
-=======
-module.exports = Application;
->>>>>>> origin/vedi
