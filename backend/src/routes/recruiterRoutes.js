@@ -7,15 +7,21 @@ const {
     updateJob, 
     deleteJob, 
     getApplicants, 
-    updateApplicationStatus 
+    updateApplicationStatus,
+    getDashboardStats
 } = require('../controllers/recruiterController');
 const { protect, authorize } = require('../middlewares/authMiddleware');
 
 router.use(protect);
-router.use(authorize('Recruiter'));
+router.use(authorize('recruiter'));
 
-router.route('/company')
+router.route('/dashboard/stats')
+    .get(getDashboardStats);
+
+router.route('/profile')
+    .get(updateCompanyProfile) // Can return the profile
     .post(updateCompanyProfile)
+    .patch(updateCompanyProfile)
     .put(updateCompanyProfile);
 
 router.route('/jobs')

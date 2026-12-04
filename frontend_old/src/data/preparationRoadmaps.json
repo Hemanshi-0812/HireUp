@@ -1,0 +1,598 @@
+{
+    "Full Stack Developer": {
+        "title": "Full Stack Developer",
+        "description": "A realistic, comprehensive 12-week roadmap to mastering modern full-stack development, from basics to deployment.",
+        "duration": "12 Weeks",
+        "weeks": [
+            {
+                "week": 1,
+                "title": "Internet Fundamentals & HTML/CSS Basics",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "How the Internet Works",
+                        "description": "Understand HTTP/HTTPS, DNS, browsers, and basic web architecture.",
+                        "resources": ["MDN Web Docs - How the Web Works"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "2h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "Semantic HTML5",
+                        "description": "Learn proper document structure, semantic tags, forms, and accessibility basics.",
+                        "resources": ["MDN HTML Basics"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "CSS Fundamentals",
+                        "description": "Selectors, Box Model, specificity, and positioning.",
+                        "resources": ["CSS Tricks", "MDN CSS Basics"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "Modern CSS Layouts: Flexbox",
+                        "description": "Master Flexbox for 1-dimensional layouts.",
+                        "resources": ["Flexbox Froggy"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "Modern CSS Layouts: CSS Grid",
+                        "description": "Master CSS Grid for 2-dimensional layouts.",
+                        "resources": ["CSS Grid Garden"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    }
+                ]
+            },
+            {
+                "week": 2,
+                "title": "JavaScript Fundamentals",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "JS Basics & Data Types",
+                        "description": "Variables (let/const), primitive types, arrays, and objects.",
+                        "resources": ["JavaScript Info - Fundamentals"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "Control Flow & Functions",
+                        "description": "Loops, conditionals, function declarations, and arrow functions.",
+                        "resources": ["MDN Functions"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "DOM Manipulation",
+                        "description": "Selecting elements, modifying attributes, classes, and inner HTML.",
+                        "resources": ["JavaScript Info - Document"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "Events & Event Delegation",
+                        "description": "Event listeners, bubbling, capturing, and delegation.",
+                        "resources": ["MDN Events"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "Mini Project: Todo App",
+                        "description": "Build a vanilla JS Todo app with DOM manipulation and localStorage.",
+                        "resources": ["YouTube Tutorials"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "5h"
+                    }
+                ]
+            },
+            {
+                "week": 3,
+                "title": "Advanced JavaScript & ES6+",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "Scope, Hoisting & Closures",
+                        "description": "Deep dive into lexical scope and closure mechanisms in JS.",
+                        "resources": ["You Don't Know JS"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "Asynchronous JavaScript",
+                        "description": "Event loop, Callbacks, and understanding execution context.",
+                        "resources": ["Philip Roberts - Event Loop"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "Promises & Async/Await",
+                        "description": "Modern async patterns, handling multiple promises, try/catch.",
+                        "resources": ["JavaScript Info - Promises"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "Fetch API & Network Requests",
+                        "description": "Making API calls, understanding JSON, handling HTTP errors.",
+                        "resources": ["MDN Fetch API"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "ES6+ Features",
+                        "description": "Destructuring, spread/rest operators, template literals, modules.",
+                        "resources": ["ES6 Features Guide"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "3h"
+                    }
+                ]
+            },
+            {
+                "week": 4,
+                "title": "React Basics & Components",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "Introduction to React & JSX",
+                        "description": "Understanding declarative UI, VDOM, and writing JSX.",
+                        "resources": ["React Docs - Describing the UI"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "Components & Props",
+                        "description": "Building reusable components and passing data downward.",
+                        "resources": ["React Docs"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "State in React (useState)",
+                        "description": "Managing local component state and handling user events.",
+                        "resources": ["React Docs - State"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "List Rendering & Keys",
+                        "description": "Mapping arrays to JSX elements and understanding the importance of keys.",
+                        "resources": ["React Docs - Rendering Lists"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "2h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "Forms & Controlled Components",
+                        "description": "Handling form inputs, validation, and submission in React.",
+                        "resources": ["React Docs - Forms"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    }
+                ]
+            },
+            {
+                "week": 5,
+                "title": "React Hooks & Routing",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "Side Effects (useEffect)",
+                        "description": "Data fetching, subscriptions, and understanding the dependency array.",
+                        "resources": ["React Docs - useEffect"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "5h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "Context API",
+                        "description": "Prop drilling solutions and global state sharing with useContext.",
+                        "resources": ["React Docs - Context"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "Performance Hooks",
+                        "description": "Understanding useMemo and useCallback to prevent unnecessary re-renders.",
+                        "resources": ["React Docs"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "React Router DOM - Basics",
+                        "description": "Client-side routing, HashRouter vs BrowserRouter, Links, and Routes.",
+                        "resources": ["React Router Docs"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "React Router DOM - Advanced",
+                        "description": "Dynamic routes, nested routes, useLocation, and useNavigate.",
+                        "resources": ["React Router Docs"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    }
+                ]
+            },
+            {
+                "week": 6,
+                "title": "State Management & Frontend Architecture",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "Introduction to Redux Toolkit",
+                        "description": "Understanding the store, slices, reducers, and actions.",
+                        "resources": ["Redux Toolkit Docs"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "5h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "Redux Async Thunks",
+                        "description": "Handling asynchronous logic and API calls within Redux.",
+                        "resources": ["Redux Toolkit Docs"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "Alternative: Zustand / React Query",
+                        "description": "Learn lightweight state management and server-state management.",
+                        "resources": ["Zustand Docs", "TanStack Query Docs"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "Custom Hooks",
+                        "description": "Extracting component logic into reusable custom hooks.",
+                        "resources": ["React Docs - Custom Hooks"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "Frontend Project Building",
+                        "description": "Build an E-commerce product listing with cart functionality using React and Redux.",
+                        "resources": ["Self-Guided Practice"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "6h"
+                    }
+                ]
+            },
+            {
+                "week": 7,
+                "title": "Backend Fundamentals (Node.js & Express)",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "Node.js Architecture",
+                        "description": "V8 engine, libuv, modules (CommonJS vs ES modules), and File System.",
+                        "resources": ["Node.js Docs"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "Express.js Basics",
+                        "description": "Setting up a server, basic routing, and understanding req/res objects.",
+                        "resources": ["Express.js Docs"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "Express Middleware",
+                        "description": "Custom middleware, body-parser, cors, and error handling middleware.",
+                        "resources": ["Express.js Middleware Guide"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "RESTful API Design",
+                        "description": "Principles of REST, proper HTTP methods (GET, POST, PUT, DELETE), and status codes.",
+                        "resources": ["REST API Tutorial"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "Mini Project: REST API",
+                        "description": "Build a CRUD API for a blog platform using Express (in-memory data).",
+                        "resources": ["Self-Guided Practice"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    }
+                ]
+            },
+            {
+                "week": 8,
+                "title": "Databases & ORMs",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "SQL vs NoSQL",
+                        "description": "Understanding database types and choosing the right one.",
+                        "resources": ["MongoDB Articles"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "2h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "MongoDB Fundamentals",
+                        "description": "Collections, documents, queries, and aggregations.",
+                        "resources": ["MongoDB University"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "Mongoose ODM",
+                        "description": "Schemas, models, validations, and hooks in Node.js.",
+                        "resources": ["Mongoose Docs"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "PostgreSQL Fundamentals (Optional/Alternative)",
+                        "description": "Relational schema design, normalization, joins, and indexing.",
+                        "resources": ["PostgreSQL Tutorial"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "Prisma ORM",
+                        "description": "Connecting Node.js to Postgres/MySQL with Prisma.",
+                        "resources": ["Prisma Docs"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    }
+                ]
+            },
+            {
+                "week": 9,
+                "title": "Authentication & Security",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "Authentication Basics",
+                        "description": "Sessions vs Tokens. Understanding JWT (JSON Web Tokens).",
+                        "resources": ["JWT.io Guide"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "Implementing JWT in Express",
+                        "description": "Creating sign-in routes, signing tokens, and protecting routes with middleware.",
+                        "resources": ["YouTube Tutorials"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "Password Hashing",
+                        "description": "Using bcrypt to hash passwords securely before saving to DB.",
+                        "resources": ["Bcrypt Docs"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "2h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "OAuth 2.0 Basics",
+                        "description": "Understanding social login flows (Google/GitHub authentication).",
+                        "resources": ["Passport.js Docs"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "Web Security Best Practices",
+                        "description": "Preventing XSS, CSRF, SQL Injection, and Rate Limiting.",
+                        "resources": ["OWASP Top 10"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    }
+                ]
+            },
+            {
+                "week": 10,
+                "title": "Full Stack Integration",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "Connecting Frontend to Backend",
+                        "description": "CORS configuration, environment variables, and making API calls from React.",
+                        "resources": ["MDN CORS"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "Authentication Flow Integration",
+                        "description": "Storing tokens securely (HttpOnly cookies vs LocalStorage) and handling auth state in React.",
+                        "resources": ["Auth0 Blog"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "5h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "Image & File Uploads",
+                        "description": "Handling multipart/form-data with Multer and cloud storage (AWS S3/Cloudinary).",
+                        "resources": ["Multer Docs"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "4h"
+                    }
+                ]
+            }
+        ]
+    },
+    "Data Analyst": {
+        "title": "Data Analyst",
+        "description": "A comprehensive 8-week plan to master Data Analytics, covering SQL, Python, Tableau, and Statistics.",
+        "duration": "8 Weeks",
+        "weeks": [
+            {
+                "week": 1,
+                "title": "SQL Fundamentals",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "Relational Databases & Basic Queries",
+                        "description": "SELECT, WHERE, AS, DISTINCT, and basic operators.",
+                        "resources": ["SQLBolt", "HackerRank"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "Aggregation & Grouping",
+                        "description": "COUNT, SUM, AVG, GROUP BY, and HAVING clauses.",
+                        "resources": ["Mode SQL Tutorial"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "SQL Joins",
+                        "description": "INNER, LEFT, RIGHT, FULL OUTER joins and understanding primary/foreign keys.",
+                        "resources": ["Mode SQL Tutorial"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "Advanced SQL Functions",
+                        "description": "String manipulation, Date/Time functions, and CASE statements.",
+                        "resources": ["PostgreSQL Docs"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "Subqueries & CTEs",
+                        "description": "Writing nested queries and Common Table Expressions (WITH clause).",
+                        "resources": ["Mode SQL Tutorial"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "4h"
+                    }
+                ]
+            },
+            {
+                "week": 2,
+                "title": "Advanced SQL & Statistics Basics",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "Window Functions",
+                        "description": "ROW_NUMBER(), RANK(), LEAD(), LAG(), OVER(PARTITION BY).",
+                        "resources": ["PostgreSQL Docs"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "5h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "SQL Performance & Optimization",
+                        "description": "Understanding EXPLAIN, indexing, and query optimization techniques.",
+                        "resources": ["Use The Index, Luke"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "Descriptive Statistics",
+                        "description": "Mean, median, mode, variance, standard deviation, and normal distribution.",
+                        "resources": ["Khan Academy - Statistics"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "Probability Basics",
+                        "description": "Probability rules, permutations, combinations, and conditional probability.",
+                        "resources": ["Khan Academy - Probability"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "Hypothesis Testing",
+                        "description": "A/B Testing, p-values, null hypothesis, and statistical significance.",
+                        "resources": ["Towards Data Science"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "5h"
+                    }
+                ]
+            },
+            {
+                "week": 3,
+                "title": "Python for Data Analysis",
+                "days": [
+                    {
+                        "day": 1,
+                        "topic": "Python Basics",
+                        "description": "Variables, data types, lists, dictionaries, loops, and functions.",
+                        "resources": ["Corey Schafer Python Tutorials"],
+                        "difficulty": "Easy",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 2,
+                        "topic": "Introduction to NumPy",
+                        "description": "Arrays, vectorization, and mathematical operations.",
+                        "resources": ["NumPy Docs"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "3h"
+                    },
+                    {
+                        "day": 3,
+                        "topic": "Pandas Fundamentals",
+                        "description": "Series, DataFrames, reading CSV/Excel, and basic data inspection.",
+                        "resources": ["Pandas Docs"],
+                        "difficulty": "Medium",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 4,
+                        "topic": "Data Cleaning with Pandas",
+                        "description": "Handling missing values, duplicates, and data type conversions.",
+                        "resources": ["Kaggle Pandas Course"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "4h"
+                    },
+                    {
+                        "day": 5,
+                        "topic": "Data Manipulation with Pandas",
+                        "description": "Merging, joining, concatenating, and grouping data.",
+                        "resources": ["Kaggle Pandas Course"],
+                        "difficulty": "Hard",
+                        "estimatedTime": "4h"
+                    }
+                ]
+            }
+        ]
+    }
+}

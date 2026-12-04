@@ -1,10 +1,14 @@
 const express = require('express');
 const router = express.Router();
-const { getActiveJobs, getJobById, applyForJob } = require('../controllers/jobController');
+const { getJobById, applyForJob, getRecommendedJobs } = require('../controllers/jobController');
+const { searchJobs } = require('../controllers/jobSearchController');
 const { protect, authorize } = require('../middlewares/authMiddleware');
 
+router.route('/recommendations')
+    .get(protect, authorize('Candidate'), getRecommendedJobs);
+
 router.route('/')
-    .get(getActiveJobs);
+    .get(searchJobs);
 
 router.route('/:id')
     .get(getJobById);

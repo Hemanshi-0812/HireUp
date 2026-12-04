@@ -77,23 +77,29 @@ const getCompanies = async (req, res) => {
 };
 
 // @desc    Get dashboard analytics & charts
-// @route   GET /api/admins/analytics
+// @route   GET /api/admin/analytics
 // @access  Private (Admin)
 const getDashboardAnalytics = async (req, res) => {
     try {
-        const userCount = await User.countDocuments();
-        const candidateCount = await User.countDocuments({ role: 'Candidate' });
-        const recruiterCount = await User.countDocuments({ role: 'Recruiter' });
-        const jobCount = await Job.countDocuments();
-        const applicationCount = await Application.countDocuments();
-        const companyCount = await Company.countDocuments();
+        const totalCandidates = await User.countDocuments({ role: 'Candidate' });
+        const totalCompanies = await Company.countDocuments();
+        const pendingCompanyApprovals = await Company.countDocuments({ registrationStatus: 'pending' });
+        const totalJobsPosted = await Job.countDocuments();
+        const totalApplications = await Application.countDocuments();
+
+        const oneWeekAgo = new Date();
+        oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+
+        const newCandidatesThisWeek = await User.countDocuments({ role: 'Candidate', createdAt: { $gte: oneWeekAgo } });
+        const newCompaniesThisWeek = await Company.countDocuments({ createdAt: { $gte: oneWeekAgo } });
+
+        const oneMonthAgo = new Date();
+        oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+        const applicationsThisMonth = await Application.countDocuments({ createdAt: { $gte: oneMonthAgo } });
 
         // Chart Data: Applications over time (last 7 days)
-        const sevenDaysAgo = new Date();
-        sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-
         const appsOverTime = await Application.aggregate([
-            { $match: { createdAt: { $gte: sevenDaysAgo } } },
+            { $match: { createdAt: { $gte: oneWeekAgo } } },
             {
                 $group: {
                     _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
@@ -103,7 +109,6 @@ const getDashboardAnalytics = async (req, res) => {
             { $sort: { _id: 1 } }
         ]);
 
-        // Chart Data: Jobs by Type
         const jobsByType = await Job.aggregate([
             {
                 $group: {
@@ -115,14 +120,19 @@ const getDashboardAnalytics = async (req, res) => {
 
         res.json({
             stats: {
-                users: {
-                    total: userCount,
-                    candidates: candidateCount,
-                    recruiters: recruiterCount
+                totalCandidates,
+                totalCompanies,
+                pendingCompanyApprovals,
+                totalJobsPosted,
+                totalApplications,
+                newSignupsThisWeek: {
+                    candidates: newCandidatesThisWeek,
+                    companies: newCompaniesThisWeek
                 },
-                jobs: jobCount,
-                applications: applicationCount,
-                companies: companyCount
+                applicationsThisMonth,
+                topSkillsInDemand: ['React', 'Node.js', 'Python', 'AWS', 'TypeScript'], // Mocked for now
+                resumeUploadsCount: 0,
+                skillAnalysisRunsCount: 0
             },
             charts: {
                 applicationsOverTime: appsOverTime,

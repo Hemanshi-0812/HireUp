@@ -1,22 +1,48 @@
 const mongoose = require('mongoose');
 
+const versionSchema = new mongoose.Schema({
+    fileUrl: { type: String, required: true },
+    fileName: { type: String, required: true },
+    cloudinaryId: { type: String, required: true },
+    fileSize: { type: Number }, // in bytes
+    versionNumber: { type: Number, required: true },
+    parsedData: { type: Object, default: {} }
+}, { _id: true, timestamps: true });
+
 const resumeSchema = new mongoose.Schema({
     candidate: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
         required: true,
     },
-    fileUrl: {
+    title: {
         type: String,
-        required: true,
+        required: true, // e.g., "Frontend Resume", "Backend Resume"
     },
-    fileName: {
-        type: String,
-        required: true,
+    isDefault: {
+        type: Boolean,
+        default: false,
     },
-    cloudinaryId: {
+    atsScore: { type: Number, default: 0 },
+    atsFeedback: [String],
+    privacy: {
         type: String,
-        required: true,
+        enum: ['Private', 'Public', 'Recruiters Only'],
+        default: 'Private',
+    },
+    versions: [versionSchema],
+    // Analytics
+    views: {
+        type: Number,
+        default: 0,
+    },
+    downloads: {
+        type: Number,
+        default: 0,
+    },
+    applications: {
+        type: Number,
+        default: 0,
     }
 }, {
     timestamps: true,

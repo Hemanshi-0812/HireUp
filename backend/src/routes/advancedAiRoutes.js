@@ -7,7 +7,8 @@ const {
     recommendCerts,
     generateJd,
     analyzeGithub,
-    analyzePortfolio
+    analyzePortfolio,
+    getInsights
 } = require('../controllers/advancedAiController');
 const { protect, authorize } = require('../middlewares/authMiddleware');
 
@@ -20,5 +21,9 @@ router.post('/recommend-certs', authorize('Candidate'), recommendCerts);
 router.post('/generate-jd', authorize('Recruiter'), generateJd);
 router.post('/analyze-github', authorize('Candidate', 'Recruiter'), analyzeGithub);
 router.post('/analyze-portfolio', authorize('Candidate', 'Recruiter'), analyzePortfolio);
+
+router.get('/insights', authorize('Candidate'), getInsights);
+router.post('/insights/refresh', authorize('Candidate'), getInsights);
+
 
 module.exports = router;

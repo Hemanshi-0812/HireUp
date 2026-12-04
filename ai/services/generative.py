@@ -119,3 +119,88 @@ def generate_job_description(title: str, requirements: str, company_info: str) -
         return response.text
     except Exception as e:
         return "An error occurred."
+
+def generate_career_roadmap(skills: list, desired_role: str) -> str:
+    """Generates a career roadmap to reach a desired role."""
+    if not API_KEY: return "AI features disabled: Gemini API Key not set."
+    
+    prompt = f"""
+    You are an expert Career Coach.
+    A candidate wants to become a "{desired_role}".
+    Their current skills are: {', '.join(skills) if skills else 'Beginner'}
+    
+    Generate a 3-step actionable roadmap for them to achieve this goal.
+    For each step, include specific technologies to learn, types of projects to build, and estimated timeframe.
+    Output the response in clean Markdown.
+    """
+    try:
+        response = model.generate_content(prompt)
+        return response.text
+    except Exception as e:
+        return "An error occurred while generating the roadmap."
+
+def generate_skill_gap_roadmap(missing_skills: list, target_role: str) -> str:
+    """Generates a learning roadmap for missing skills."""
+    if not API_KEY: return "AI features disabled: Gemini API Key not set."
+    
+    if not missing_skills:
+        return "You have all the required skills!"
+        
+    prompt = f"""
+    A candidate applying for "{target_role}" is missing the following key skills: {', '.join(missing_skills)}.
+    Generate a concise, prioritized learning plan to acquire these skills quickly.
+    Recommend 1-2 top resources (courses, documentation, or project ideas) for the top 3 missing skills.
+    Output the response in clean Markdown.
+    """
+    try:
+        response = model.generate_content(prompt)
+        return response.text
+    except Exception as e:
+        return "An error occurred while generating the skill gap plan."
+
+def generate_ai_insights(resume_data: dict, profile_data: dict) -> str:
+    """Generates AI insights in JSON format based on parsed resume and profile."""
+    if not API_KEY: return "{}"
+    
+    prompt = f"""
+    You are an expert AI Career Coach. Generate a comprehensive insight report for the candidate.
+    
+    Candidate Profile:
+    {profile_data}
+    
+    Parsed Resume Data:
+    {resume_data}
+    
+    Respond STRICTLY with a valid JSON object matching this exact schema (no markdown formatting, no comments, just raw JSON):
+    {{
+        "industryReadinessScore": 85, // integer 0-100
+        "summary": "Detailed summary paragraph here...",
+        "strongestField": "Frontend Development",
+        "atsBreakdown": {{
+            "structure": {{ "score": 80, "explanation": "Good structure but..." }},
+            "keywords": {{ "score": 75, "explanation": "Missing some core keywords..." }},
+            "skills": {{ "score": 90, "explanation": "Strong skills matching..." }},
+            "experience": {{ "score": 85, "explanation": "Solid experience but..." }}
+        }},
+        "strengths": ["Strength 1", "Strength 2"],
+        "weaknesses": ["Weakness 1"],
+        "nextSteps": ["Action 1", "Action 2"]
+    }}
+    """
+    try:
+        response = model.generate_content(prompt)
+        text = response.text.strip()
+        import re
+        match = re.search(r"```(?:json)?\s*(.*?)\s*```", text, re.DOTALL)
+        if match:
+            text = match.group(1)
+        else:
+            if text.startswith("```json"):
+                text = text[7:]
+            if text.endswith("```"):
+                text = text[:-3]
+        return text.strip()
+    except Exception as e:
+        print(f"Error generating AI insights: {e}")
+        return "{}"
+

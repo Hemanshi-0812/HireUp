@@ -1,0 +1,37 @@
+2026-08-07T13:53:20.099Z - Admin Login Attempt via API: email='admin@hireup.com', passwordLength=14
+2026-08-07T13:53:20.111Z - Admin found in DB: true
+2026-08-07T13:53:20.111Z - Password match: true
+2026-08-07T13:53:38.686Z - authController loginUser Attempt: admin@hireup.com
+2026-08-07T13:53:41.500Z - authController loginUser Attempt: admin@hireup.com
+2026-08-07T13:53:48.048Z - authController loginUser Attempt: admin@hireup.com
+2026-08-07T13:54:19.648Z - authController loginUser Attempt: admin@hireup.com
+2026-08-07T14:01:37.665Z - authController loginUser Attempt: admin@hireup.com
+2026-08-07T14:02:01.349Z - Admin Login Attempt via API: email='admin@hireup.com', passwordLength=14
+2026-08-07T15:04:38.506Z - authController loginUser Attempt: admin@hireup.com
+2026-08-07T15:04:48.507Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-07T15:19:47.845Z - authController loginUser Attempt: demo1234@gmail.com
+2026-08-07T15:19:50.587Z - authController loginUser Attempt: demo1234@gmail.com
+2026-08-07T15:44:01.628Z - Admin Login Attempt via API: email='admin@hireup.com', passwordLength=14
+2026-08-07T15:44:45.089Z - authController loginUser Attempt: admin@hireup.com
+2026-08-07T15:45:08.022Z - Admin Login Attempt via API: email='admin@hireup.com', passwordLength=14
+2026-08-07T15:55:22.168Z - authController loginUser Attempt: deloitte12@gmail.com
+2026-08-07T15:56:20.550Z - authController loginUser Attempt: deloitte12@gmail.com
+2026-08-07T16:05:01.598Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-07T16:11:53.127Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-07T16:19:16.354Z - Admin Login Attempt via API: email='admin@hireup.com', passwordLength=14
+2026-08-07T16:50:26.585Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-08T03:03:55.066Z - authController loginUser Attempt: google12@gmail.com
+2026-08-08T03:04:01.458Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-08T04:22:12.617Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-08T07:17:08.759Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-08T07:24:34.269Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-08T08:08:22.694Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-08T08:28:58.895Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-08T08:36:15.962Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-08T08:53:16.866Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-08T15:20:51.442Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-09T05:43:43.719Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-09T06:21:58.457Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-09T06:31:14.675Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-09T07:55:25.646Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com
+2026-08-09T12:02:20.532Z - authController loginUser Attempt: leenaatulbarochiya@gmail.com

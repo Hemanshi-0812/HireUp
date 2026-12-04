@@ -6,6 +6,9 @@ class AnalyzeRequest(BaseModel):
     job_id: str
     resume_id: str
     candidate_id: str
+
+class ParseResumeRequest(BaseModel):
+    resume_url: str
     
 class ParsedResumeData(BaseModel):
     skills: List[str] = []

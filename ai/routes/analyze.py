@@ -1,12 +1,25 @@
 from fastapi import APIRouter, HTTPException
 from bson.objectid import ObjectId
-from models.schemas import AnalyzeRequest, AnalysisResult
+from models.schemas import AnalyzeRequest, AnalysisResult, ParseResumeRequest
 from services.parser import extract_text_from_pdf_url, parse_resume
 from services.matcher import generate_scores
 from database import jobs_collection, resumes_collection, ai_reports_collection
 import datetime
 
 router = APIRouter()
+
+@router.post("/parse-resume")
+async def parse_resume_endpoint(req: ParseResumeRequest):
+    try:
+        resume_text = extract_text_from_pdf_url(req.resume_url)
+        if not resume_text:
+            raise HTTPException(status_code=500, detail="Could not extract text from resume")
+            
+        parsed_data = parse_resume(resume_text)
+        return parsed_data
+    except Exception as e:
+        print(f"Parsing error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/analyze", response_model=AnalysisResult)
 async def analyze_application(req: AnalyzeRequest):
